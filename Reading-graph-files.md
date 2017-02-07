@@ -12,6 +12,8 @@ For files with header information, every file should have the header information
 
 ### Reading text mtx files
 
+We can read text mtx files without any comments.
+
 * **To read in text format with no header**
 
     Say file "edgefile0" has the following lines
@@ -51,7 +53,17 @@ Change to `GraphMat::load_edgelist("edgefile", &E, false, false, false);`. By de
 
 ### Reading binary mtx files
 
-Use `GraphMat::load_edgelist("edgefile", &E, true, XXX, XXX);` by setting the appropriate values for header and edgeweights_present boolean arguments. The binary mtx files can be read much faster than text files in general. You can create the binary mtx files from the text edge list using the `graph_converter` utility (see below).
+Use `GraphMat::load_edgelist("edgefile", &E, true, XXX, XXX);` by setting the appropriate values for header and edgeweights_present boolean arguments. The binary mtx files can be read much faster than text files in general. 
+
+If your binary mtx file has header and edge weights, then we also provide a function to directly create a graph from that file (named edgelist0, edgelist1 ... ): 
+```c++
+    typedef int edge_type; //if the edge type is int
+    
+    GraphMat::Graph<vertex_property, edge_type> G;
+    G.ReadMTX("edgelist");
+```
+
+You can create the binary mtx files from the text edge list using the `graph_converter` utility (see below).
 
 ### Reading GraphMat binary files (experimental)
 
@@ -78,9 +90,9 @@ To convert from a text file with 3 white space separated columns
     mpirun -np <NRANKS> bin/graph_converter --selfloops 1 --duplicatededges 1 --inputformat 1 --outputformat 0 --inputheader 0 --outputheader 1 --nvertices < nvertices > < input text file prefix> < output graphmat file prefix>
 ```
 
-This command reads input files (inputfile0, inputfile1, inputfile2 .. inputfilen)
+This command reads input files (inputfile0, inputfile1, inputfile2 .. inputfile\<n\>)
 in text format and converts it into files
-(outfile0, outfile1, outfile2 ... outfile<nranks>) in the required format.
+(outfile0, outfile1, outfile2 ... outfile\<nranks\>) in the required format.
 
 You can remove selfloops and duplicate edges (when multiple edges with
 same src and dst are found, only one is retained) by changing their
