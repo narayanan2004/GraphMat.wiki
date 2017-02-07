@@ -29,7 +29,7 @@ This edgelist has two edges 1 -> 2 with weight 1 and 2 -> 3 with weight 2. Load 
     GraphMat::edgelist_t<edge_type> E;
     GraphMat::load_edgelist("edgefile", &E, false, false, true); //the three boolean parameters are: binaryformat, header, edgeweights_present
     GraphMat::Graph<vertex_property, edge_type> G;
-    G.MTXFromEdgelist(E);
+    G.ReadEdgelist(E);
     E.clear();
 ```
 * **To read in text format with a \<nvertices nvertices nedges\> header**
