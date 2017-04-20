@@ -28,6 +28,8 @@ This edgelist has two edges 1 -> 2 with weight 1 and 2 -> 3 with weight 2. Load 
     
     GraphMat::edgelist_t<edge_type> E;
     GraphMat::load_edgelist("edgefile", &E, false, false, true); //the three boolean parameters are: binaryformat, header, edgeweights_present
+    E.m = std::max(E.m, E.n); //possible that without headers, the edgelist is interpreted as a "rectangular" matrix.
+    E.n = E.m; //Fix by setting E to be a "square" matrix by setting both dimensions to be the max of the two.
     GraphMat::Graph<vertex_property, edge_type> G;
     G.ReadEdgelist(E);
     E.clear();
